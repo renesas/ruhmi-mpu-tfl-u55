@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960" role="img" aria-labelledby="t d">
+<title id="t">RUHMI V3.0: from an ONNX or TFLite model to the Arm Ethos-U55</title><desc id="d">An ONNX model is optionally simplified with ruhmi onnxTools onnxsim and converted to TFLite with ruhmi onnxTools onnx2tf. Calibration data for a float TFLite model is created with ruhmi mpuCompiler mpu_make_calibration_data.py. ruhmi mpuCompiler mpu_generate_model_data.py quantizes the model to INT8 with the calibration data and compiles it with Vela for the Ethos-U55. The output folder is copied to the BSP of the RZ/G3E board, where an application or the AI helper and benchmark program runs it with the TFLite runtime on the Ethos-U55.</desc>
+<defs><marker id="a464c5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#464c5a"/></marker><marker id="a167846" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#167846"/></marker><marker id="abe6e00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#be6e00"/></marker><marker id="a1c202c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c202c"/></marker></defs>
+<rect width="1600" height="960" fill="#fafbfd"/>
+<rect x="0" y="0" width="1600" height="92" rx="0" fill="#167846" stroke="none" stroke-width="2"/>
+<text x="44" y="62" font-size="40" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#ffffff" text-anchor="start">RUHMI V3.0</text>
+<text x="330" y="60" font-size="24" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#e1f5e9" text-anchor="start">from an ONNX or TFLite model to the Arm Ethos-U55</text>
+<text x="1556" y="60" font-size="24" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#ffffff" text-anchor="end">RZ/G3E</text>
+<text x="44" y="134" font-size="19" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#606878" text-anchor="start">HOST PC  (Ubuntu)</text>
+<rect x="30" y="150" width="1010" height="650" rx="18" fill="#f3fbf6" stroke="#167846" stroke-width="2"/>
+<rect x="50" y="190" width="170" height="110" rx="14" fill="#ffffff" stroke="#1c202c" stroke-width="2.5"/>
+<text x="135" y="240.35" font-size="20" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#1c202c" text-anchor="middle">ONNX</text>
+<text x="135" y="266.15" font-size="18" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">.onnx model</text>
+<rect x="260" y="190" width="230" height="110" rx="14" fill="#e3edfc" stroke="#285aa0" stroke-width="2.5"/>
+<text x="375" y="230.15" font-size="18" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#285aa0" text-anchor="middle">simplify (optional)</text>
+<text x="375" y="253.15" font-size="15" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">ruhmi onnxTools</text>
+<text x="375" y="274.75" font-size="15" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">onnxsim</text>
+<rect x="530" y="190" width="230" height="110" rx="14" fill="#e3edfc" stroke="#285aa0" stroke-width="2.5"/>
+<text x="645" y="230.15" font-size="18" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#285aa0" text-anchor="middle">ONNX to TFLite</text>
+<text x="645" y="253.15" font-size="15" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">ruhmi onnxTools</text>
+<text x="645" y="274.75" font-size="15" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">onnx2tf</text>
+<rect x="800" y="190" width="210" height="110" rx="14" fill="#ffffff" stroke="#1c202c" stroke-width="2.5"/>
+<text x="905" y="219.725" font-size="19" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#1c202c" text-anchor="middle">TFLite</text>
+<text x="905" y="243.025" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">float or INT8</text>
+<text x="905" y="264.625" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">from onnx2tf or</text>
+<text x="905" y="286.225" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">your own model</text>
+<polyline points="220,245 260,245" fill="none" stroke="#1c202c" stroke-width="3" marker-end="url(#a1c202c)"/>
+<polyline points="490,245 530,245" fill="none" stroke="#1c202c" stroke-width="3" marker-end="url(#a1c202c)"/>
+<polyline points="760,245 800,245" fill="none" stroke="#1c202c" stroke-width="3" marker-end="url(#a1c202c)"/>
+<polyline points="905,300 905,345" fill="none" stroke="#1c202c" stroke-width="3" marker-end="url(#a1c202c)"/>
+<rect x="50" y="345" width="370" height="220" rx="14" fill="#fff1d6" stroke="#be6e00" stroke-width="2.5"/>
+<text x="235" y="375.725" font-size="19" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#be6e00" text-anchor="middle">Calibration data</text>
+<text x="235" y="399.025" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">for a float TFLite model</text>
+<text x="235" y="420.625" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle"></text>
+<text x="235" y="442.225" font-size="15" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">ruhmi mpuCompiler</text>
+<text x="235" y="463.825" font-size="15" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">mpu_make_calibration_data.py</text>
+<text x="235" y="485.425" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle"></text>
+<text x="235" y="507.025" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">images  or  random</text>
+<text x="235" y="528.625" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">writes calib_000.npy ... and</text>
+<text x="235" y="550.225" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">calibration.json</text>
+<rect x="460" y="345" width="550" height="250" rx="18" fill="#ffffff" stroke="#167846" stroke-width="2.5"/>
+<text x="480" y="377" font-size="21" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#167846" text-anchor="start">Model conversion</text>
+<text x="480" y="402" font-size="16" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="start">ruhmi mpuCompiler mpu_generate_model_data.py</text>
+<rect x="480" y="418" width="240" height="160" rx="14" fill="#fff1d6" stroke="#be6e00" stroke-width="2.5"/>
+<text x="600" y="472.35" font-size="18" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#be6e00" text-anchor="middle">INT8 quantization</text>
+<text x="600" y="495.35" font-size="15" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">--quantize</text>
+<text x="600" y="516.95" font-size="15" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">--calib-data</text>
+<text x="600" y="538.55" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">float model only</text>
+<rect x="760" y="418" width="230" height="160" rx="14" fill="#e1f5e9" stroke="#167846" stroke-width="2.5"/>
+<text x="875" y="461.55" font-size="18" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#167846" text-anchor="middle">Vela compile</text>
+<text x="875" y="484.55" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">Vela 5.2.0</text>
+<text x="875" y="506.15" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">Ethos-U55, 256 MACs</text>
+<text x="875" y="527.75" font-size="15" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">RZG3E_DIRECT_DRIVE</text>
+<text x="875" y="549.35" font-size="15" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">Dedicated_Sram</text>
+<polyline points="720,498 760,498" fill="none" stroke="#1c202c" stroke-width="3" marker-end="url(#a1c202c)"/>
+<polyline points="420,498 480,498" fill="none" stroke="#be6e00" stroke-width="3" marker-end="url(#abe6e00)"/>
+<rect x="460" y="640" width="550" height="130" rx="14" fill="#ffffff" stroke="#167846" stroke-width="2.5"/>
+<text x="735" y="671.625" font-size="19" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#167846" text-anchor="middle">Output folder</text>
+<text x="735" y="693.825" font-size="14" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">config.yaml  manifest.json  generate.log</text>
+<text x="735" y="714.075" font-size="14" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">model_name/model_name_vela.tflite</text>
+<text x="735" y="734.325" font-size="14" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">model_name/all-inputs.bin  expected-outputs.bin</text>
+<text x="735" y="754.575" font-size="14" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#1c202c" text-anchor="middle">model_name/model.json</text>
+<polyline points="735,595 735,640" fill="none" stroke="#167846" stroke-width="3" marker-end="url(#a167846)"/>
+<rect x="50" y="640" width="370" height="130" rx="14" fill="#ffffff" stroke="#aab0be" stroke-width="1.5" stroke-dasharray="9 7"/>
+<text x="235" y="676" font-size="18" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#606878" text-anchor="middle">Check the Vela report</text>
+<text x="235" y="704" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">for operators that stay</text>
+<text x="235" y="728" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">on the CPU, then validate</text>
+<text x="235" y="752" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">on the RZ/G3E target</text>
+<text x="1100" y="134" font-size="19" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#606878" text-anchor="start">TARGET BOARD  RZ/G3E</text>
+<rect x="1090" y="150" width="460" height="650" rx="18" fill="#eceff4" stroke="#464c5a" stroke-width="2"/>
+<text x="1112" y="184" font-size="22" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#464c5a" text-anchor="start">BSP  (boot image and SDK)</text>
+<rect x="1112" y="205" width="416" height="100" rx="14" fill="#ffffff" stroke="#167846" stroke-width="2.5"/>
+<text x="1320" y="250.95" font-size="18" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#167846" text-anchor="middle">Output folder on the board</text>
+<text x="1320" y="273.95" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">copied from the host PC</text>
+<rect x="1112" y="340" width="416" height="125" rx="14" fill="#ffffff" stroke="#464c5a" stroke-width="2.5"/>
+<text x="1320" y="377.225" font-size="19" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#464c5a" text-anchor="middle">Application</text>
+<text x="1320" y="400.525" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">image classification, face detection</text>
+<text x="1320" y="422.125" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">or the AI helper / benchmark</text>
+<text x="1320" y="443.725" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">program</text>
+<rect x="1112" y="500" width="416" height="100" rx="14" fill="#ffffff" stroke="#464c5a" stroke-width="2.5"/>
+<text x="1320" y="546.325" font-size="19" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#464c5a" text-anchor="middle">TFLite runtime</text>
+<text x="1320" y="569.625" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="middle">with a delegate to the Ethos-U55</text>
+<rect x="1112" y="635" width="416" height="80" rx="14" fill="#e1f5e9" stroke="#167846" stroke-width="2.5"/>
+<text x="1320" y="682.125" font-size="19" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" font-weight="bold" fill="#167846" text-anchor="middle">Arm Ethos-U55 NPU</text>
+<polyline points="1320,305 1320,340" fill="none" stroke="#464c5a" stroke-width="2.5" marker-end="url(#a464c5a)"/>
+<polyline points="1320,465 1320,500" fill="none" stroke="#464c5a" stroke-width="2.5" marker-end="url(#a464c5a)"/>
+<polyline points="1320,600 1320,635" fill="none" stroke="#464c5a" stroke-width="2.5" marker-end="url(#a464c5a)"/>
+<polyline points="1010,705 1050,705 1050,255 1112,255" fill="none" stroke="#167846" stroke-width="3.5" marker-end="url(#a167846)"/>
+<text x="1081" y="243" font-size="16" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#606878" text-anchor="middle">copy</text>
+<rect x="30" y="820" width="1520" height="120" rx="16" fill="#ffffff" stroke="#bec4d2" stroke-width="1.5"/>
+<text x="52" y="854" font-size="17" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="start">•  An ONNX model is optionally simplified and converted to TFLite; a TFLite model is used as it is.</text>
+<text x="52" y="882" font-size="17" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="start">•  A float TFLite model needs calibration data and --quantize; an INT8 TFLite model is compiled as it is.</text>
+<text x="52" y="910" font-size="17" font-family="DejaVu Sans, Verdana, Geneva, sans-serif" fill="#1c202c" text-anchor="start">•  How to create the BSP (boot image and SDK) and how to use the AI helper / benchmark program: see the external page linked in README.md.</text>
+</svg>

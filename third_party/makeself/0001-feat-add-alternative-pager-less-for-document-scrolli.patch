@@ -1,0 +1,121 @@
+From 165fe2e19d8470d5eacd59177464aa408a21dc41 Mon Sep 17 00:00:00 2001
+From: Bernd Hollensteiner <Bernd.Hollensteiner@renesas.com>
+Date: Thu, 26 Nov 2026 18:12:56 +0100
+Subject: [PATCH] [feat] add alternative pager "less" for document scrolling
+
+---
+ makeself-header.sh | 18 +++++++++++++-----
+ makeself.1         |  3 +++
+ makeself.sh        | 22 ++++++++++++++++++++++
+ 3 files changed, 38 insertions(+), 5 deletions(-)
+
+diff --git a/makeself-header.sh b/makeself-header.sh
+index 2bc7200..ba3b394 100755
+--- a/makeself-header.sh
++++ b/makeself-header.sh
+@@ -67,21 +67,29 @@ MS_Printf()
+ 
+ MS_PrintLicense()
+ {
+-  PAGER=\${PAGER:=more}
++  if test -z "\${PAGER:-}"; then
++    PAGER=$LICENSE_PAGER_DEFAULT
++    PAGER_OPTS="$LICENSE_PAGER_OPTS_DEFAULT"
++  else
++    PAGER_OPTS="$LICENSE_PAGER_OPTS_USER"
++  fi
+   if test x"\$licensetxt" != x; then
+-    PAGER_PATH=\`exec <&- 2>&-; which \$PAGER || command -v \$PAGER || type \$PAGER\`
++    $LICENSE_BLANK
++    PAGER_CMD=\${PAGER%% *}
++    PAGER_PATH=\`exec <&- 2>&-; which \$PAGER_CMD || command -v \$PAGER_CMD || type \$PAGER_CMD\`
+     if test -x "\$PAGER_PATH" && test x"\$accept" != xy; then
+-      if ! echo "\$licensetxt" | \$PAGER -e; then
+-        echo "\$licensetxt" | \$PAGER
++      if ! echo "\$licensetxt" | \$PAGER \$PAGER_OPTS; then
++        echo "\$licensetxt"
+       fi
+     else
+       echo "\$licensetxt"
+     fi
++    $LICENSE_BLANK
+     if test x"\$accept" != xy; then
+       while true
+       do
+         MS_Printf "Please type y to accept, n otherwise: "
+-        read yn
++        read yn || yn=n
+         if test x"\$yn" = xn; then
+           keep=n
+           eval \$finish; exit 1
+diff --git a/makeself.1 b/makeself.1
+index fa21216..34deae0 100644
+--- a/makeself.1
++++ b/makeself.1
+@@ -177,6 +177,9 @@ Use provided string as the packaging date instead of the current date.
+ .B --needroot
+ Require root permissions for extraction.
+ .TP
++.B --less-pager
++Display the license text with \fBless -e -X\fP instead of \fBmore\fP, with a blank line before and after it. A \fB$PAGER\fP that the user sets at extraction time wins: it is used as it is, without these options (so \fBPAGER=cat\fP or \fBPAGER=less\fP get none). A \fB$PAGER\fP with arguments (for example \fBless -R\fP) is found by its first word and used with them. When the pager cannot show the text, the license is printed as plain text.
++.TP
+ .B --export-conf
+ Export configuration variables to the startup script.
+ .SH "ENVIRONMENT"
+diff --git a/makeself.sh b/makeself.sh
+index 1954bd2..15acdb8 100755
+--- a/makeself.sh
++++ b/makeself.sh
+@@ -96,6 +96,8 @@ MS_Usage()
+     echo "                         and uncompress in ./archive_dir"
+     echo "                         Note: persistent archives do not strictly require a startup_script"
+     echo "    --needroot         : Check that the root user is extracting the archive before proceeding"
++    echo "    --less-pager       : Display the license with 'less -e -X' (blank lines around it) instead of 'more';"
++    echo "                         a PAGER that the user sets wins: it is used as it is, without these options"
+     echo "    --copy             : Upon extraction, the archive will first copy itself to"
+     echo "                         a temporary directory"
+     echo "    --append           : Append more files to an existing Makeself archive"
+@@ -171,6 +173,7 @@ QUIET=n
+ NOPROGRESS=n
+ COPY=none
+ NEED_ROOT=n
++LICENSE_LESS=n
+ TAR_ARGS=rvf
+ TAR_FORMAT=ustar
+ TAR_EXTRA=""
+@@ -337,6 +340,10 @@ do
+ 	NEED_ROOT=y
+ 	shift
+ 	;;
++    --less-pager)
++	LICENSE_LESS=y
++	shift
++	;;
+     --header)
+ 	HEADER="$2"
+     shift 2 || { MS_Usage; exit 1; }
+@@ -605,6 +612,21 @@ esac
+ 
+ ENCRYPT="$ENCRYPT_MODE"
+ 
++# The license dialog of the archive (the header uses these variables). With --less-pager the DEFAULT pager is less, with -e -X, and there is
++# a blank line around the license. A PAGER that the user sets wins completely: it is used as it is, without any option of ours
++# (a pager such as cat or more would refuse -e -X, and a user who set PAGER=less or less -+X chose it that way).
++if test "$LICENSE_LESS" = y; then
++    LICENSE_PAGER_DEFAULT=less
++    LICENSE_PAGER_OPTS_DEFAULT="-e -X"
++    LICENSE_PAGER_OPTS_USER=""
++    LICENSE_BLANK='echo ""'
++else
++    LICENSE_PAGER_DEFAULT=more
++    LICENSE_PAGER_OPTS_DEFAULT="-e"
++    LICENSE_PAGER_OPTS_USER="-e"
++    LICENSE_BLANK=":"
++fi
++
+ tmpfile="${TMPDIR:-/tmp}/mkself$$"
+ 
+ if test -f "$HEADER"; then
+-- 
+2.53.0
+

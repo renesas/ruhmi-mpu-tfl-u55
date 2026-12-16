@@ -1,0 +1,22 @@
+# Core requirements for scripts/mpu_generate_model_data.py
+#
+# Installed into ../.venv by bin/install.sh.
+# Manual install:  pip install -r requirements-mpu.txt
+#
+# The pins are identical to the reference flow (requirements.txt of
+# generate-model-data-host.py).
+#
+# Python: 3.10, set in python_version.conf. PyPI lists wheels of
+# tflite_runtime_nightly 2.20.0.dev20250409 for CPython 3.10 and 3.11 (Linux,
+# x86_64/aarch64/armv7l); no CPython 3.12 wheel was seen when this was checked.
+#
+# --quantize and --result need more packages: see requirements-mpu-optional.txt. The standard installation
+# has them; bin/install.sh --minimal installs only this file.
+
+# Vela compiler
+ethos-u-vela==5.2.0
+
+# Test data generation / config.yaml
+numpy==1.26.4
+PyYAML==6.0.1
+tflite_runtime_nightly==2.20.0.dev20250409

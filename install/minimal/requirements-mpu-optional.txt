@@ -1,0 +1,15 @@
+# Core requirements plus the optional features.
+# Installed by:  bin/install.sh (the standard installation; --minimal installs requirements-mpu.txt only)
+
+-r requirements-mpu.txt
+
+# --quantize, --calib-data, --calib-num (FP32 -> INT8) and the quantization
+# quality check. Imported only when --quantize is used.
+tensorflow==2.18.0
+
+# --result (JUnit XML output). Without it the report is skipped with a warning.
+junitparser>=3.2,<4
+
+# scripts/mpu_make_calibration_data.py, mode "images": reads the pictures. A range, not a pin: pip picks the
+# newest version that supports the Python of the environment.
+Pillow>=10.4,<14
